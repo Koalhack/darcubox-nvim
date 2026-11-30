@@ -18,6 +18,12 @@ function M.setup()
   local group = vim.api.nvim_create_augroup("DarcuboxModeHighlights", { clear = true })
 
   local function apply()
+    -- Floating windows (pickers, prompts, hovers) draw their own groups;
+    -- the global Cursor/CursorLine must not leak into them.
+    if vim.api.nvim_win_get_config(0).relative ~= "" then
+      return
+    end
+
     local mode = vim.fn.mode()
     local visual = mode == "v" or mode == "V" or mode == "\22"
     local colors = visual and modes.v or modes[mode] or modes.n
@@ -28,7 +34,7 @@ function M.setup()
     vim.api.nvim_set_hl(0, "Visual", visual and { bg = colors.line } or {})
   end
 
-  vim.api.nvim_create_autocmd("ModeChanged", {
+  vim.api.nvim_create_autocmd({ "ModeChanged", "ColorScheme", "WinEnter" }, {
     group = group,
     callback = apply,
   })
