@@ -5,6 +5,7 @@ function M.setup()
   local config = require("darcubox").config
   local bg = config.options.transparent and "NONE" or p.bg
   local contrastbg = config.options.transparent and "NONE" or p.contrast
+  local menubg = config.options.transparent and "NONE" or p.surface1
 
   -- stylua: ignore
   local groups = {
@@ -41,7 +42,7 @@ function M.setup()
     NormalFloat                          = { link = "Normal" }, -- Normal text and background color
     FloatBorder                          = { fg = p.sand, bg = contrastbg },
     FloatTitle                           = { fg = p.alabaster, bg = contrastbg },
-    Pmenu                                = { fg = p.fg, bg = p.surface1 },
+    Pmenu                                = { fg = p.fg, bg = menubg },
     PmenuSel                             = { fg = p.sunshine, bg = p.surface2 },
     PmenuSbar                            = { fg = p.silver, bg = p.surface2 },
     PmenuThumb                           = { fg = p.alabaster, bg = p.silver },
