@@ -31,7 +31,7 @@ function M.setup()
     vim.api.nvim_set_hl(0, "Cursor", { fg = colors.cursor, reverse = true })
     vim.api.nvim_set_hl(0, "CursorLine", { bg = colors.line })
     vim.api.nvim_set_hl(0, "CursorLineNr", { fg = colors.linenr })
-    vim.api.nvim_set_hl(0, "Visual", visual and { bg = colors.line } or {})
+    vim.api.nvim_set_hl(0, "Visual", visual and { bg = colors.line } or { bg = p.surface1 })
   end
 
   vim.api.nvim_create_autocmd({ "ModeChanged", "ColorScheme", "WinEnter" }, {
